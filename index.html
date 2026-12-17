@@ -1,0 +1,41 @@
+
+<section class="card">
+    <h2>3. Download Options</h2>
+
+    <div class="download-options">
+
+        <label class="download-option">
+            <input type="radio" name="downloadMode"
+                   value="separate" checked>
+            <div>
+                <strong>Download separately</strong>
+                <p>Download each clip as an individual MP4.</p>
+            </div>
+        </label>
+
+        <label class="download-option">
+            <input type="radio" name="downloadMode"
+                   value="zip">
+            <div>
+                <strong>Download all as ZIP</strong>
+                <p>Download all clips together in one ZIP file.</p>
+            </div>
+        </label>
+
+        <label class="download-option">
+            <input type="radio" name="downloadMode"
+                   value="merge">
+            <div>
+                <strong>Merge into one video</strong>
+                <p>Combine selected clips into one MP4.</p>
+            </div>
+        </label>
+
+    </div>
+
+    <button id="processBtn" class="primary-btn">
+        Process & Download
+    </button>
+
+    <p id="statusMessage"></p>
+</section>

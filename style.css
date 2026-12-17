@@ -1,0 +1,31 @@
+
+.download-options {
+    display: grid;
+    gap: 12px;
+}
+
+.download-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    border: 1px solid #dce3ed;
+    padding: 16px;
+    border-radius: 9px;
+    cursor: pointer;
+}
+
+.download-option:has(input:checked) {
+    border-color: #2457d6;
+    background: #f0f5ff;
+}
+
+.download-option input {
+    margin-top: 4px;
+}
+
+.download-option p {
+    color: #64748b;
+    font-size: 13px;
+    margin-top: 5px;
+    font-weight: normal;
+}
