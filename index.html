@@ -1,41 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PickPart – VideoClipper</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="app-header">
+      <div class="brand-mark">P</div>
+      <div>
+        <h1>PickPart</h1>
+        <p>Cut. Merge. Download.</p>
+      </div>
+    </header>
 
-<section class="card">
-    <h2>3. Download Options</h2>
+    <section class="panel">
+      <h2>1. Add Your Video</h2>
+      <label for="videoUrl">Video URL</label>
+      <input id="videoUrl" type="url" placeholder="Paste a video URL (optional)">
+      <div class="or-divider"><span>OR</span></div>
+      <label for="videoFile">Upload a video</label>
+      <input id="videoFile" type="file" accept="video/*">
+      <video id="videoPreview" controls hidden></video>
+      <p class="help-text">Use a video you own or have permission to download and edit.</p>
+    </section>
 
-    <div class="download-options">
+    <section class="panel">
+      <div class="section-heading">
+        <h2>2. Clip Details</h2>
+        <button type="button" id="addClipBtn" class="secondary-btn">+ Add Clip</button>
+      </div>
+      <p class="help-text">Enter timestamps in HH:MM:SS format. Each clip needs a unique MP4 filename.</p>
+      <div id="clipsContainer"></div>
+    </section>
 
+    <section class="panel">
+      <h2>3. Download Options</h2>
+      <div class="download-options">
         <label class="download-option">
-            <input type="radio" name="downloadMode"
-                   value="separate" checked>
-            <div>
-                <strong>Download separately</strong>
-                <p>Download each clip as an individual MP4.</p>
-            </div>
+          <input type="radio" name="downloadMode" value="separate" checked>
+          <span><strong>Download separately</strong><small>Download each clip as an individual MP4.</small></span>
         </label>
-
         <label class="download-option">
-            <input type="radio" name="downloadMode"
-                   value="zip">
-            <div>
-                <strong>Download all as ZIP</strong>
-                <p>Download all clips together in one ZIP file.</p>
-            </div>
+          <input type="radio" name="downloadMode" value="zip">
+          <span><strong>Download all as ZIP</strong><small>Download all clips together in one ZIP file.</small></span>
         </label>
-
         <label class="download-option">
-            <input type="radio" name="downloadMode"
-                   value="merge">
-            <div>
-                <strong>Merge into one video</strong>
-                <p>Combine selected clips into one MP4.</p>
-            </div>
+          <input type="radio" name="downloadMode" value="merge">
+          <span><strong>Merge into one video</strong><small>Combine selected clips into one MP4.</small></span>
         </label>
+      </div>
 
-    </div>
+      <div id="processingTools"></div>
+      <p id="statusMessage" class="status-message" role="status"></p>
+      <button type="button" id="processBtn" class="primary-btn">Process &amp; Download</button>
+    </section>
 
-    <button id="processBtn" class="primary-btn">
-        Process & Download
-    </button>
-
-    <p id="statusMessage"></p>
-</section>
+    <footer>PickPart VideoClipper</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
